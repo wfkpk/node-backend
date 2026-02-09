@@ -1,0 +1,60 @@
+[
+  {
+    "guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "mail": "test@test.com",
+    "password": "test",
+    "profile_image": "",
+    "tokens": [
+      "147d2a92-769e-4acd-8e7a-33d19b8d66a8",
+      "a35f63bf-a702-4338-8116-7a6e95a08142",
+      "f90c8627-0514-4fc8-a540-5485d551e333",
+      "a5685a37-2f10-4648-ab02-4c0215af1377",
+      "1440f54e-8549-4b55-86af-583a055f9d25",
+      "bdad2b94-7233-4a0b-a857-b7e58bacd0c2",
+      "f1e632a2-7601-4a27-85f3-06e742d3218c",
+      "348e621f-c63d-435e-847b-c5c890751e14"
+    ]
+  },
+  {
+    "guid": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+    "mail": "alice@example.com",
+    "password": "alice123",
+    "profile_image": "",
+    "tokens": [
+      "fe4514f7-9273-43e3-9dce-32f822df39f4",
+      "113fae88-8d03-4914-92df-c552fc372f06"
+    ]
+  },
+  {
+    "guid": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+    "mail": "bob@example.com",
+    "password": "bob123",
+    "profile_image": "",
+    "tokens": []
+  },
+  {
+    "guid": "d4e5f6a7-b8c9-0123-defa-234567890123",
+    "mail": "charlie@example.com",
+    "password": "charlie123",
+    "profile_image": "",
+    "tokens": []
+  },
+  {
+    "guid": "e02de70e-43d6-44f5-b8e4-60e2aa840a5c",
+    "mail": "testclaude@example.com",
+    "password": "test123",
+    "profile_image": "",
+    "tokens": [
+      "7b148514-71cd-4218-b534-13f1db7338ef"
+    ]
+  },
+  {
+    "guid": "7f84d009-b08d-44d6-a495-3c70524b917a",
+    "mail": "newuser@example.com",
+    "password": "mypassword",
+    "profile_image": "",
+    "tokens": [
+      "6a0987e5-d137-430c-bc73-3ca2e27c8dcf"
+    ]
+  }
+]

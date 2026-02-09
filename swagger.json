@@ -1,0 +1,133 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Backend API",
+    "description": "User authentication API with XML responses",
+    "version": "1.0.0"
+  },
+  "servers": [
+    { "url": "http://localhost:3000" }
+  ],
+  "paths": {
+    "/sign-in": {
+      "post": {
+        "summary": "Register a new account",
+        "description": "Creates a new user and returns a session token.",
+        "parameters": [
+          { "name": "x-token", "in": "header", "required": true, "schema": { "type": "string", "default": "pk-backend" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["mail", "password"],
+                "properties": {
+                  "mail": { "type": "string", "example": "newuser@example.com" },
+                  "password": { "type": "string", "example": "mypassword" },
+                  "profile_image": { "type": "string", "example": "" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "User created", "content": { "application/xml": {} } },
+          "400": { "description": "Missing fields" },
+          "401": { "description": "Unauthorized" },
+          "409": { "description": "Account already exists" }
+        }
+      }
+    },
+    "/sign-out": {
+      "post": {
+        "summary": "Sign out",
+        "description": "Removes a session token from the user.",
+        "parameters": [
+          { "name": "x-token", "in": "header", "required": true, "schema": { "type": "string", "default": "pk-backend" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["guid", "session_token"],
+                "properties": {
+                  "guid": { "type": "string", "example": "a1b2c3d4-e5f6-7890-abcd-ef1234567890" },
+                  "session_token": { "type": "string", "example": "your-session-token" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Signed out", "content": { "application/xml": {} } },
+          "400": { "description": "Missing fields" },
+          "401": { "description": "Unauthorized" },
+          "404": { "description": "User not found" }
+        }
+      }
+    },
+    "/get-token": {
+      "post": {
+        "summary": "Login (get session token)",
+        "description": "Authenticates with mail/password and returns a new session token.",
+        "parameters": [
+          { "name": "x-token", "in": "header", "required": true, "schema": { "type": "string", "default": "pk-backend" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["mail", "password"],
+                "properties": {
+                  "mail": { "type": "string", "example": "test@test.com" },
+                  "password": { "type": "string", "example": "test" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Token returned", "content": { "application/xml": {} } },
+          "400": { "description": "Missing fields" },
+          "401": { "description": "Invalid credentials" }
+        }
+      }
+    },
+    "/account-info": {
+      "post": {
+        "summary": "Get account info",
+        "description": "Returns account details for an authenticated user.",
+        "parameters": [
+          { "name": "x-token", "in": "header", "required": true, "schema": { "type": "string", "default": "pk-backend" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["guid", "session_token"],
+                "properties": {
+                  "guid": { "type": "string", "example": "a1b2c3d4-e5f6-7890-abcd-ef1234567890" },
+                  "session_token": { "type": "string", "example": "your-session-token" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Account info", "content": { "application/xml": {} } },
+          "400": { "description": "Missing fields" },
+          "401": { "description": "Unauthorized or invalid session" },
+          "404": { "description": "User not found" }
+        }
+      }
+    }
+  }
+}
